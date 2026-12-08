@@ -88,3 +88,29 @@ document.getElementById("form").onsubmit = e => {
 };
 
 render();
+
+// Dark mode toggle. The choice is saved under "theme"; with no saved choice, follow the
+// computer's own light/dark setting.
+const THEME_KEY = "theme";
+const themeButton = document.getElementById("theme-toggle");
+
+function loadTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === "dark" || saved === "light") return saved;
+  } catch (e) {}
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme; // style.css swaps the colors
+  themeButton.setAttribute("aria-pressed", String(theme === "dark")); // "on" for screen readers
+}
+
+themeButton.onclick = () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+};
+
+applyTheme(loadTheme());

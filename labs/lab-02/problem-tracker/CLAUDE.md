@@ -6,6 +6,7 @@ A small browser app for logging problems, setting a priority (low, medium, high)
 - Plain HTML, CSS, and JavaScript. No framework, no build step, no npm packages.
 - Files: `index.html`, `style.css`, `app.js`.
 - Data is saved in the browser with `localStorage` under the key `problems`.
+- The light/dark choice is saved under the key `theme` ("light" or "dark"). Colors are CSS variables in `style.css`; dark mode overrides them under `:root[data-theme="dark"]`.
 
 ## Rules
 - Keep it simple. Do not add libraries or a build tool unless I ask.
